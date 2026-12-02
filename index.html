@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#11100e">
+<title>Brother Burger | Cardápio</title>
+<style>
+:root{--bg:#11100e;--panel:#1c1a17;--panel2:#25221e;--orange:#ff7900;--cream:#fff0cf;--muted:#bcb5a9;--line:#39332c;--white:#fffaf1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#3c2412 0,transparent 48%),var(--bg);color:var(--white);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+.wrap{max-width:1050px;margin:auto;padding:0 17px}
+.hero{padding:28px 0 22px;border-bottom:1px solid var(--line);background:linear-gradient(120deg,rgba(0,0,0,.8),rgba(30,20,12,.65))}
+.brand{display:flex;align-items:center;gap:15px}.mark{width:82px;height:82px;border-radius:50%;border:3px solid var(--orange);background:#080808;display:grid;place-items:center;box-shadow:0 0 25px #ff790033;flex:none}.mark span{font-size:43px}.brand h1{font-size:clamp(25px,6vw,43px);line-height:.92;margin:0;font-weight:1000;letter-spacing:-1.5px}.brand h1 b{color:var(--orange)}.tag{margin:8px 0 0;color:var(--cream);font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase}.herofoot{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.pill{border:1px solid #59432e;background:#21180f;color:#f7dfbd;border-radius:30px;padding:7px 11px;font-size:12px}
+.toolbar{position:sticky;top:0;z-index:5;background:#11100eeb;backdrop-filter:blur(12px);padding:13px 0;border-bottom:1px solid var(--line)}.search{width:100%;background:#211f1b;border:1px solid #484037;border-radius:13px;padding:13px 15px;color:white;font:inherit;outline:none}.search:focus{border-color:var(--orange)}.tabs{display:flex;gap:8px;overflow:auto;padding:12px 0 2px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tab{white-space:nowrap;border:1px solid #514638;background:#211f1b;color:#e8dfd2;border-radius:30px;padding:9px 14px;font-weight:750}.tab.active{background:var(--orange);border-color:var(--orange);color:#17100a}
+main{padding-top:20px;padding-bottom:105px}.section{margin:22px 0 30px}.section h2{margin:0 0 13px;background:var(--cream);color:#b64e00;border-radius:9px;padding:9px 13px;text-transform:uppercase;letter-spacing:2px;font-size:17px;font-weight:1000}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.item{display:flex;gap:12px;background:linear-gradient(145deg,#25221e,#191714);border:1px solid #3d352c;border-radius:15px;padding:12px;min-width:0}.art{width:64px;height:64px;flex:none;border-radius:12px;background:radial-gradient(circle at 50% 25%,#68401d,#25180e 70%);display:grid;place-items:center;font-size:34px;border:1px solid #68411e}.info{min-width:0;flex:1}.itemtop{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.item h3{font-size:14px;margin:1px 0 5px;line-height:1.25}.price{color:var(--orange);font-weight:950;white-space:nowrap;font-size:15px}.desc{font-size:11px;line-height:1.4;color:#c3b9ab;margin:0 0 9px}.add{border:0;background:var(--orange);color:#1b1007;border-radius:9px;padding:7px 12px;font-weight:950;font-size:12px}.empty{color:var(--muted);text-align:center;padding:35px}.cartbar{position:fixed;bottom:0;left:0;right:0;padding:12px 15px calc(12px + env(safe-area-inset-bottom));z-index:8;background:linear-gradient(transparent,#100e0c 30%)}.cartbtn{max-width:720px;margin:auto;width:100%;border:0;border-radius:15px;background:var(--orange);color:#160e07;padding:15px 18px;display:flex;justify-content:space-between;font:inherit;font-weight:950;box-shadow:0 8px 30px #0008}.sheet{display:none;position:fixed;inset:0;z-index:12}.sheet.open{display:block}.scrim{position:absolute;inset:0;background:#000b}.panel{position:absolute;bottom:0;left:0;right:0;max-height:90%;overflow:auto;background:#1b1916;border:1px solid #51402e;border-radius:23px 23px 0 0;padding:20px 17px calc(20px + env(safe-area-inset-bottom));max-width:720px;margin:auto}.panel h2{margin:0 0 15px}.close{float:right;border:0;background:#302b24;color:white;border-radius:50%;width:35px;height:35px;font-size:22px}.cartline{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:11px 0}.cartline small{display:block;color:var(--muted)}.qty{display:flex;align-items:center;gap:9px}.qty button{border:0;border-radius:8px;width:28px;height:28px;background:var(--orange);font-weight:900}.total{display:flex;justify-content:space-between;font-size:20px;font-weight:950;margin:18px 0}.field{display:block;width:100%;margin:8px 0 12px;background:#100f0d;border:1px solid #514638;color:white;border-radius:10px;padding:12px;font:inherit}.label{font-size:13px;color:var(--cream);font-weight:750}.send{display:block;text-align:center;text-decoration:none;background:#20a85a;color:white;font-weight:950;padding:15px;border-radius:12px;margin-top:14px}.fine{color:#a99e90;font-size:11px;text-align:center;margin-top:10px}
+@media(max-width:580px){.grid{grid-template-columns:1fr}.mark{width:68px;height:68px}.mark span{font-size:36px}.item{padding:11px}.art{width:58px;height:58px}.section h2{font-size:15px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+ <div class="brand"><div class="mark"><span>🍔</span></div><div><h1>BROTHER<br><b>BURGER</b></h1><p class="tag">Hamburgueria artesanal</p></div></div>
+ <div class="herofoot"><span class="pill">🍔 Muito além de um hambúrguer artesanal</span><span class="pill">🛵 Temos delivery</span><span class="pill">❤️ Aberto todos os dias</span></div>
+</div></header>
+<div class="toolbar"><div class="wrap"><input id="search" class="search" type="search" placeholder="🔎  Buscar no cardápio..."><nav id="tabs" class="tabs"></nav></div></div>
+<main class="wrap" id="menu"></main>
+<div class="cartbar"><button class="cartbtn" id="cartbtn" hidden><span id="cartcount">Ver pedido</span><span id="carttotal">R$ 0,00</span></button></div>
+<div class="sheet" id="sheet"><div class="scrim" id="scrim"></div><div class="panel"><button class="close" id="close">×</button><h2>Seu pedido</h2><div id="lines"></div><div class="total"><span>Total</span><span id="total">R$ 0,00</span></div><label class="label">Seu nome</label><input id="customer" class="field" placeholder="Como podemos te chamar?"><label class="label">Observações</label><textarea id="notes" class="field" rows="2" placeholder="Ex.: sem cebola, ponto da carne..."></textarea><a id="send" class="send" target="_blank" rel="noopener">Enviar pedido pelo WhatsApp</a><p class="fine">Cardápio demonstrativo. WhatsApp de teste mantido conforme solicitado.</p></div></div>
+<script>
+const WHATS="558894916324";
+const SUPABASE_URL="https://lqdkbaksksvlbniwgdzi.supabase.co";
+const SUPABASE_KEY="sb_publishable_FF4UzeHCPG1v3paBJfRWDA_y3Wizlua";
+let ITEMS=[];
+let cats=[];
+let cart={},active="Todos",term="";
+const money=n=>Number(n).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const emojiFor=cat=>({"Hambúrgueres":"🍔","Combos":"🍟","Batatas":"🍟","Batata do Brother":"🍟","Adicionais":"🧀","Bebidas":"🥤","Sucos e vitaminas":"🍊","Milkshakes":"🥤"}[cat]||"🍽️");
+async function loadMenu(){
+  $("menu").innerHTML='<div class="empty">Carregando cardápio...</div>';
+  const headers={apikey:SUPABASE_KEY};
+  const [catRes,prodRes]=await Promise.all([
+    fetch(SUPABASE_URL+"/rest/v1/categorias?select=id,nome,ordem&ativo=eq.true&order=ordem.asc",{headers}),
+    fetch(SUPABASE_URL+"/rest/v1/produtos?select=id,nome,descricao,preco,categoria_id,disponivel&disponivel=eq.true&order=nome.asc",{headers})
+  ]);
+  if(!catRes.ok) throw new Error("Não foi possível carregar as categorias ("+catRes.status+").");
+  if(!prodRes.ok) throw new Error("Não foi possível carregar os produtos ("+prodRes.status+").");
+  const categories=await catRes.json();
+  const products=await prodRes.json();
+  const names=new Map(categories.map(c=>[c.id,c.nome]));
+  cats=categories.map(c=>c.nome);
+  ITEMS=products.filter(p=>names.has(p.categoria_id)).map(p=>({
+    cat:names.get(p.categoria_id),name:p.nome,price:Number(p.preco),
+    desc:p.descricao||"",emoji:emojiFor(names.get(p.categoria_id))
+  }));
+  if(!ITEMS.length) $("menu").innerHTML='<div class="empty">Nenhum produto disponível no momento.</div>';
+  renderTabs();renderMenu();renderCart();
+}
+const $=id=>document.getElementById(id);
+function renderTabs(){ $("tabs").innerHTML=["Todos",...cats].map(c=>`<button class="tab ${active===c?"active":""}" data-cat="${esc(c)}">${c}</button>`).join(""); }
+function renderMenu(){
+ const found=ITEMS.filter(x=>(active==="Todos"||x.cat===active)&&(`${x.name} ${x.desc} ${x.cat}`).toLowerCase().includes(term));
+ if(!found.length){$("menu").innerHTML='<div class="empty">Nenhum item encontrado.</div>';return;}
+ const groups=active==="Todos"?cats:[active];
+ $("menu").innerHTML=groups.map(cat=>{const list=found.filter(x=>x.cat===cat);if(!list.length)return "";return `<section class="section"><h2>${esc(cat)}</h2><div class="grid">${list.map(x=>{const i=ITEMS.indexOf(x);return `<article class="item"><div class="art">${x.emoji}</div><div class="info"><div class="itemtop"><h3>${esc(x.name)}</h3><span class="price">${money(x.price)}</span></div><p class="desc">${esc(x.desc)}</p><button class="add" data-add="${i}">+ Adicionar</button></div></article>`}).join("")}</div></section>`}).join("");
+}
+function total(){return Object.entries(cart).reduce((s,[i,q])=>s+ITEMS[+i].price*q,0)}
+function buildLink(){let msg="Olá! Quero fazer um pedido:\n";Object.entries(cart).forEach(([i,q])=>{let x=ITEMS[+i];msg+=`• ${q}x ${x.name} — ${money(x.price*q)}\n`});msg+=`\nTotal: ${money(total())}`;let n=$("customer").value.trim(),o=$("notes").value.trim();if(n)msg+=`\nNome: ${n}`;if(o)msg+=`\nObservações: ${o}`;$("send").href="https://wa.me/"+WHATS+"?text="+encodeURIComponent(msg)}
+function renderCart(){
+ const entries=Object.entries(cart);const count=entries.reduce((s,[,q])=>s+q,0);$("cartbtn").hidden=!count;$("cartcount").textContent=`🛒 ${count} ${count===1?"item":"itens"} · Ver pedido`;$("carttotal").textContent=money(total());
+ $("lines").innerHTML=entries.map(([i,q])=>{let x=ITEMS[+i];return `<div class="cartline"><div><b>${esc(x.name)}</b><small>${money(x.price)} cada</small></div><div class="qty"><button data-dec="${i}">−</button><b>${q}</b><button data-inc="${i}">+</button></div></div>`}).join("");
+ $("total").textContent=money(total());buildLink();
+}
+$("tabs").addEventListener("click",e=>{let b=e.target.closest("[data-cat]");if(b){active=b.dataset.cat;renderTabs();renderMenu()}});
+$("menu").addEventListener("click",e=>{let b=e.target.closest("[data-add]");if(b){let i=b.dataset.add;cart[i]=(cart[i]||0)+1;renderCart()}});
+$("lines").addEventListener("click",e=>{let b=e.target.closest("[data-inc],[data-dec]");if(!b)return;let i=b.dataset.inc??b.dataset.dec;if(b.dataset.inc)cart[i]=(cart[i]||0)+1;else{cart[i]--;if(cart[i]<=0)delete cart[i]}renderCart()});
+$("search").addEventListener("input",e=>{term=e.target.value.trim().toLowerCase();active="Todos";renderTabs();renderMenu()});
+$("cartbtn").addEventListener("click",()=>$("sheet").classList.add("open"));$("close").addEventListener("click",()=>$("sheet").classList.remove("open"));$("scrim").addEventListener("click",()=>$("sheet").classList.remove("open"));
+$("customer").addEventListener("input",buildLink);$("notes").addEventListener("input",buildLink);
+loadMenu().catch(err=>{
+  console.error(err);
+  $("menu").innerHTML='<div class="empty">Não foi possível carregar o cardápio. Confira a conexão e as permissões do Supabase.<br><small>'+esc(err.message)+'</small></div>';
+});
+</script>
+</body></html>
